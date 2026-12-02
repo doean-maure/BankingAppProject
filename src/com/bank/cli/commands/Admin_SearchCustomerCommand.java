@@ -1,9 +1,9 @@
-package com.bank.commands;
+package com.bank.cli.commands;
 
+import com.bank.cli.views.ConsoleView;
+import com.bank.cli.views.InputHandler;
 import com.bank.models.BankAccount;
 import com.bank.repository.UserRepository;
-import com.bank.views.ConsoleView;
-import com.bank.views.InputHandler;
 
 public class Admin_SearchCustomerCommand implements Command {
     private final InputHandler input;

@@ -1,9 +1,10 @@
-import com.bank.controllers.AdminController;
-import com.bank.controllers.CustomerController;
+package com.bank.cli;
+import com.bank.cli.controllers.AdminController;
+import com.bank.cli.controllers.CustomerController;
+import com.bank.cli.views.*;
 import com.bank.models.*;
 import com.bank.repository.InMemoryUserRepository;
 import com.bank.repository.UserRepository;
-import com.bank.views.*;
 
 public class BankingApp {
 

@@ -1,17 +1,16 @@
-package com.bank.commands;
+package com.bank.cli.commands;
 
+import com.bank.cli.views.ConsoleView;
+import com.bank.cli.views.InputHandler;
 import com.bank.models.BankAccount;
 import com.bank.repository.UserRepository;
-import com.bank.views.ConsoleView;
-import com.bank.views.InputHandler;
 
-public class Admin_DeductFundsCommand implements Command{
-    
-private final InputHandler input;
+public class Admin_AddFundsCommand implements Command {
+    private final InputHandler input;
     private final ConsoleView view;
     private final UserRepository userRepository;
 
-    public Admin_DeductFundsCommand(InputHandler input, ConsoleView view, UserRepository userRepository) {
+    public Admin_AddFundsCommand(InputHandler input, ConsoleView view, UserRepository userRepository) {
         this.input = input;
         this.view = view;
         this.userRepository = userRepository;
@@ -22,17 +21,16 @@ private final InputHandler input;
         String acctNumber = input.readString("ENTER ACCOUNT NUMBER");
         BankAccount targetAccount = userRepository.findCustomerByAccount(acctNumber);
         if (targetAccount == null) return; 
-        if (targetAccount.deductFunds(amount)) {
+        if (targetAccount.addFunds(amount)) {
             view.displayHeader("ADMIN ADJUSTMENT");
             view.displayMessage("ACCOUNT NAME \tACCOUNT NO. \t BALANCE");
             view.displayCustomer(userRepository.getAllCustomers(), targetAccount);
         } else {
-            view.displayErrorMessage("INSUFFICIENT BALANCE");
-        }   
+            view.displayErrorMessage("TRANSACTION FAILED");
+        }
     }
 
     public String getDescription() {
-        return "Deduct Funds";
+        return "Add Funds";
     }
 }
-

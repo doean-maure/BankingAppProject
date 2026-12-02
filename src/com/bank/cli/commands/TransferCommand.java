@@ -1,27 +1,37 @@
-package com.bank.commands;
+package com.bank.cli.commands;
 
 import java.util.List;
 
+import com.bank.cli.views.ConsoleView;
+import com.bank.cli.views.InputHandler;
 import com.bank.models.BankAccount;
 import com.bank.models.Customer;
-import com.bank.views.ConsoleView;
-import com.bank.views.InputHandler;
+import com.bank.repository.UserRepository;
 
-public class CheckBalanceCommand implements Command {
+public class TransferCommand implements Command {
     private final Customer customer;
     private final InputHandler input;
     private final ConsoleView view;
-
-    public CheckBalanceCommand(Customer customer, InputHandler input, ConsoleView view) {
+    private final UserRepository userRepository;
+    
+    public TransferCommand(Customer customer, InputHandler input, ConsoleView view, UserRepository userRepository) {
         this.customer = customer;
         this.input = input;
         this.view = view;
+        this.userRepository = userRepository;
     }    
-    
+
     public void execute() {
         BankAccount account = selectAccount(customer);
         if (account == null) return;
-        view.displayMessage(account.getAccountType() + " BALANCE: P" + account.getBalance());
+        double amount = input.readDouble("ENTER TRANSFER AMOUNT");
+        String acctNumber = input.readString("ENTER ACCOUNT NUMBER");
+        BankAccount targetAccount = userRepository.findCustomerByAccount(acctNumber);
+        if (account.transfer(targetAccount, amount)) {
+            view.displayMessage("Transfer successful! New balance: P" + account.getBalance());
+        }  else {
+            view.displayErrorMessage("TRANSACTION FAILED");
+        }
     }
 
     private BankAccount selectAccount(Customer customer) {
@@ -40,6 +50,6 @@ public class CheckBalanceCommand implements Command {
     }
 
     public String getDescription() {
-        return "Check Balance";
+        return "Transfer Funds";
     }
 }

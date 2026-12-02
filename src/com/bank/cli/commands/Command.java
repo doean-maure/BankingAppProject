@@ -1,4 +1,4 @@
-package com.bank.commands;
+package com.bank.cli.commands;
 
 public interface Command {
     void execute();

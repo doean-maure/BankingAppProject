@@ -1,10 +1,11 @@
-package com.bank.controllers;
+package com.bank.cli.controllers;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import com.bank.commands.Command;
-import com.bank.views.ConsoleView;
-import com.bank.views.InputHandler;
+
+import com.bank.cli.commands.Command;
+import com.bank.cli.views.ConsoleView;
+import com.bank.cli.views.InputHandler;
 
 public class MenuController {
     private final Map<Integer, Command> menuOptions = new LinkedHashMap<>();

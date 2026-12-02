@@ -1,11 +1,11 @@
-package com.bank.commands;
+package com.bank.cli.commands;
 
 import java.util.List;
 
+import com.bank.cli.views.ConsoleView;
+import com.bank.cli.views.InputHandler;
 import com.bank.models.BankAccount;
 import com.bank.models.Customer;
-import com.bank.views.ConsoleView;
-import com.bank.views.InputHandler;
 
 public class WithdrawCommand implements Command{
     private final Customer customer;

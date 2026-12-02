@@ -1,30 +1,27 @@
-package com.bank.commands;
+package com.bank.cli.commands;
 
 import java.util.List;
 
+import com.bank.cli.views.ConsoleView;
+import com.bank.cli.views.InputHandler;
 import com.bank.models.BankAccount;
 import com.bank.models.Customer;
-import com.bank.views.ConsoleView;
-import com.bank.views.InputHandler;
 
-public class DepositCommand implements Command {
+public class CheckBalanceCommand implements Command {
     private final Customer customer;
     private final InputHandler input;
     private final ConsoleView view;
-    
-    public DepositCommand(Customer customer, InputHandler input, ConsoleView view) {
+
+    public CheckBalanceCommand(Customer customer, InputHandler input, ConsoleView view) {
         this.customer = customer;
         this.input = input;
         this.view = view;
     }    
-
+    
     public void execute() {
         BankAccount account = selectAccount(customer);
         if (account == null) return;
-        double amount = input.readDouble("ENTER DEPOSIT AMOUNT");
-        if (account.deposit(amount)) {
-            view.displayMessage("Deposit successful! New balance: P" + account.getBalance());
-        }
+        view.displayMessage(account.getAccountType() + " BALANCE: P" + account.getBalance());
     }
 
     private BankAccount selectAccount(Customer customer) {
@@ -40,9 +37,9 @@ public class DepositCommand implements Command {
         } 
         view.displayErrorMessage("INVALID ACCOUNT SELECTION");
         return null;
-    }    
+    }
 
     public String getDescription() {
-        return "Deposit Funds";
+        return "Check Balance";
     }
 }

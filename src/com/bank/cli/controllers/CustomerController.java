@@ -1,8 +1,8 @@
-package com.bank.controllers;
+package com.bank.cli.controllers;
 
-import com.bank.views.ConsoleView;
-import com.bank.views.InputHandler;
-import com.bank.commands.*;
+import com.bank.cli.commands.*;
+import com.bank.cli.views.ConsoleView;
+import com.bank.cli.views.InputHandler;
 import com.bank.models.Customer;
 import com.bank.repository.UserRepository;
 

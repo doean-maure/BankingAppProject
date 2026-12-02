@@ -1,7 +1,7 @@
-package com.bank.commands;
+package com.bank.cli.commands;
 
+import com.bank.cli.views.ConsoleView;
 import com.bank.repository.UserRepository;
-import com.bank.views.ConsoleView;
 
 public class Admin_ViewCustomersCommand implements Command {
     private final ConsoleView view;

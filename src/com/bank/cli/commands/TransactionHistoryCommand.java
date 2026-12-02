@@ -1,37 +1,30 @@
-package com.bank.commands;
+package com.bank.cli.commands;
 
 import java.util.List;
 
+import com.bank.cli.views.ConsoleView;
+import com.bank.cli.views.InputHandler;
 import com.bank.models.BankAccount;
 import com.bank.models.Customer;
-import com.bank.repository.UserRepository;
-import com.bank.views.ConsoleView;
-import com.bank.views.InputHandler;
 
-public class TransferCommand implements Command {
+public class TransactionHistoryCommand implements Command {
     private final Customer customer;
     private final InputHandler input;
     private final ConsoleView view;
-    private final UserRepository userRepository;
     
-    public TransferCommand(Customer customer, InputHandler input, ConsoleView view, UserRepository userRepository) {
+    public TransactionHistoryCommand(Customer customer, InputHandler input, ConsoleView view) {
         this.customer = customer;
         this.input = input;
         this.view = view;
-        this.userRepository = userRepository;
     }    
 
-    public void execute() {
+     public void execute() {
         BankAccount account = selectAccount(customer);
-        if (account == null) return;
-        double amount = input.readDouble("ENTER TRANSFER AMOUNT");
-        String acctNumber = input.readString("ENTER ACCOUNT NUMBER");
-        BankAccount targetAccount = userRepository.findCustomerByAccount(acctNumber);
-        if (account.transfer(targetAccount, amount)) {
-            view.displayMessage("Transfer successful! New balance: P" + account.getBalance());
-        }  else {
-            view.displayErrorMessage("TRANSACTION FAILED");
-        }
+        // if (account == null) return;
+        view.displayHeader("TRANSACTION HISTORY - " + customer.getName());
+        view.displayMessage(account.getAccountType() + " ("+ account.getAccountNumber()+")");
+        account.history();
+        view.displayMessage("Final Balance: \tP" + account.getBalance());
     }
 
     private BankAccount selectAccount(Customer customer) {
@@ -47,9 +40,9 @@ public class TransferCommand implements Command {
         } 
         view.displayErrorMessage("INVALID ACCOUNT SELECTION");
         return null;
-    }
+    }  
 
     public String getDescription() {
-        return "Transfer Funds";
+        return "Transaction History";
     }
 }

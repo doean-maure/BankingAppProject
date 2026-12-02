@@ -1,4 +1,4 @@
-package com.bank.views;
+package com.bank.cli.views;
 
 import java.util.List;
 
